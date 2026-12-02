@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+import 'routes.dart';
 
 void main() {
   runApp(const MyApp());
@@ -12,19 +12,24 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('My First Flutter App'),
+      title: 'ZooMate',
+
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.green,
+          brightness: Brightness.light,
         ),
-        body: Center(
-          child: Image.asset(
-            'assets/my_image.jpg',
-            width: 300,
-            height: 300,
-            fit: BoxFit.contain,
-          ),
+        scaffoldBackgroundColor: const Color(0xFFF4F7F2),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.green,
+          foregroundColor: Colors.white,
+          centerTitle: true,
         ),
       ),
+
+      initialRoute: AppRoutes.home,
+      routes: AppRoutes.routes,
     );
   }
 }
